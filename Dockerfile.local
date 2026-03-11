@@ -1,4 +1,4 @@
-ARG GOLANG=golang:1.25.5-alpine3.22
+ARG GOLANG=golang:1.25.7-alpine3.22
 FROM ${GOLANG} AS infra
 
 RUN apk -U --no-cache add bash git gcc musl-dev docker vim less file curl wget ca-certificates jq linux-headers \
@@ -21,7 +21,6 @@ RUN if [ "$(go env GOARCH)" = "amd64" ]; then \
 ARG SELINUX=true
 ENV SELINUX=$SELINUX
 ENV STATIC_BUILD=true
-ENV GOTOOLCHAIN=local
 ENV SRC_DIR=/go/src/github.com/k3s-io/k3s
 WORKDIR ${SRC_DIR}/
 
